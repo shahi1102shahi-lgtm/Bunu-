@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25 Stages to Your New Year Surprise ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1025, #2d1b3d, #0f172a);
+      color: #fff;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #f9a8d4;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ec4899, #f59e0b, #fb7185);
+      transition: width 0.35s ease;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .prompt {
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: #f3e8ff;
+      margin-bottom: 18px;
+      min-height: 48px;
+    }
+
+    .motivation-box {
+      background: rgba(236, 72, 153, 0.15);
+      border-left: 3px solid #f472b6;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #fbcfe8;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      position: relative;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    button {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.alt {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    button.tiny-secret {
+      position: absolute;
+      bottom: -8px;
+      right: 4px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .err { color: #fda4af; }
+    .ok { color: #86efac; }
+
+    .letter-box {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #fdf2f8;
+      white-space: pre-line;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+
+    .hidden-word {
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 1.4rem;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="app">
+    <div class="top-bar">
+      <span id="stageLabel">Stage 1 / 25</span>
+      <span id="trollTag">No Hints 😈</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <h1 id="stageTitle">Ready?</h1>
+    <div class="motivation-box" id="motivationBox">
+      Promise: Every step here is worth it. Don't give up on me now. ❤️
+    </div>
+    <div class="prompt" id="stagePrompt"></div>
+    <div class="area" id="stageArea"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script>
+    let current = 0;
+
+    const motivations = [
+      "Promise #1: No matter how annoying this gets, the ending is pure love.",
+      "Promise #2: I'll always hype you up even when life tries to test your patience.",
+      "Promise #3: You're smarter than you think. Trust yourself and keep going!",
+      "Promise #4: Never let anyone make you feel small—not even this troll game.",
+      "Promise #5: I promise to always stand by you as your brother by heart. ❤️",
+      "Promise #6: You're literally crushing this. Keep smiling!",
+      "Promise #7: Almost halfway! Life gets tricky, and so do I—you've got both.",
+      "Promise #8: Every challenge you beat proves how strong you are.",
+      "Promise #9: Final stretch soon. Something really special is waiting for you. ✨",
+      "Promise #10: Thank you for never giving up on this bond. You're the best sister."
+    ];
+
+    const stages = [
+      {
+        title: "Stage 1: The Easy Trap",
+        type: "buttons",
+        prompt: "Click the button to start.",
+        options: [
+          { text: "Start", correct: false, msg: "Nope, that's a decoy. 😈" },
+          { text: "Begin", correct: false, msg: "Also fake." },
+          { text: "Click Me", correct: true }
+        ]
+      },
+      {
+        title: "Stage 2: Reverse Logic",
+        type: "buttons",
+        prompt: "DO NOT click the green button.",
+        options: [
+          { text: "Red Button", style: "background:#ef4444;", correct: false, msg: "Too obedient. This is a troll game." },
+          { text: "Green Button", style: "background:#22c55e;", correct: true }
+        ]
+      },
+      {
+        title: "Stage 3: Classic Riddle",
+        type: "input",
+        prompt: "What gets wetter the more it dries?",
+        answers: ["towel", "a towel"]
+      },
+      {
+        title: "Stage 4: Math? Really?",
+        type: "input",
+        prompt: "What is 1 + 1 + 1 + 1 + 1 x 0?",
+        answers: ["4"]
+      },
+      {
+        title: "Stage 5: Attention Check",
+        type: "inline",
+        prompt: 'Click the word <span class="hidden-word" id="secretWord">next</span> to continue.',
+        setup: (next) => {
+          document.getElementById("secretWord").onclick = () => next();
+        }
+      },
+      {
+        title: "Stage 6: Catch It",
+        type: "dodge",
+        prompt: "Tap the button. If you can. 😂",
+        dodges: 4
+      },
+      {
+        title: "Stage 7: No Hint Riddle",
+        type: "input",
+        prompt: "I have cities, but no houses. Mountains, but no trees. Water, but no fish. What am I?",
+        answers: ["map", "a map"]
+      },
+      {
+        title: "Stage 8: Pick Wisely",
+        type: "buttons",
+        prompt: "If there are 3 apples and you take away 2, how many apples do YOU have?",
+        options: [
+          { text: "1", correct: false, msg: "Read again carefully!" },
+          { text: "2", correct: true },
+          { text: "3", correct: false, msg: "Nope!" }
+        ]
+      },
+      {
+        title: "Stage 9: Type What I Say",
+        type: "input",
+        prompt: "Type 'incorrectly' incorrectly.",
+        answers: ["incorrectly"]
+      },
+      {
+        title: "Stage 10: Wait...",
+        type: "timer",
+        prompt: "Don't click anything for 5 seconds. Patience is a superpower.",
+        seconds: 5
+      },
+      {
+        title: "Stage 11: Dark Riddle",
+        type: "input",
+        prompt: "The more of this there is, the less you see. What is it?",
+        answers: ["darkness", "dark"]
+      },
+      {
+        title: "Stage 12: Family Math",
+        type: "input",
+        prompt: "Mary's father has 5 daughters: Nana, Nene, Nini, Nono, and...?",
+        answers: ["mary"]
+      },
+      {
+        title: "Stage 13: Count Them",
+        type: "input",
+        prompt: "How many months have 28 days?",
+        answers: ["12", "all", "all of them", "twelve"]
+      },
+      {
+        title: "Stage 14: Tiny Exit",
+        type: "tiny",
+        prompt: "The big button is broken. Find a way out."
+      },
+      {
+        title: "Stage 15: Honest Answer",
+        type: "buttons",
+        prompt: "Who is the best brother by heart?",
+        options: [
+          { text: "Obviously you", correct: true },
+          { text: "Someone else", correct: false, msg: "ERROR 404: Wrong answer rejected. 😤" }
+        ]
+      },
+      {
+        title: "Stage 16: Riddle Time",
+        type: "input",
+        prompt: "What has hands, but can't clap?",
+        answers: ["clock", "a clock", "watch", "a watch"]
+      },
+      {
+        title: "Stage 17: Spam Click",
+        type: "clicks",
+        prompt: "Tap the heart 10 times to unlock the promise!",
+        needed: 10
+      },
+      {
+        title: "Stage 18: Brain Teaser",
+        type: "input",
+        prompt: "What belongs to you, but other people use it more than you do?",
+        answers: ["name", "your name", "my name"]
+      },
+      {
+        title: "Stage 19: Trick Question",
+        type: "buttons",
+        prompt: "A rooster lays an egg on top of a barn roof. Which way does it roll?",
+        options: [
+          { text: "Left", correct: false, msg: "Wait... think about roosters!" },
+          { text: "Right", correct: false, msg: "Roosters don't lay eggs!" },
+          { text: "Roosters don't lay eggs", correct: true }
+        ]
+      },
+      {
+        title: "Stage 20: Word Play",
+        type: "input",
+        prompt: "What word is spelled wrong in every dictionary?",
+        answers: ["wrong"]
+      },
+      {
+        title: "Stage 21: Don't Blink",
+        type: "buttons",
+        prompt: "Quick! Which number is missing: 1, 2, 3, 4, 5, 7, 8, 9?",
+        options: [
+          { text: "6", correct: true },
+          { text: "0", correct: false, msg: "Look closer!" },
+          { text: "10", correct: false, msg: "Nope!" }
+        ]
+      },
+      {
+        title: "Stage 22: Forward & Back",
+        type: "input",
+        prompt: "Forward I am heavy, but backward I am not. What am I?",
+        answers: ["ton", "a ton"]
+      },
+      {
+        title: "Stage 23: Always Ahead",
+        type: "input",
+        prompt: "What is always in front of you, yet can never be seen?",
+        answers: ["future", "the future"]
+      },
+      {
+        title: "Stage 24: One More Promise",
+        type: "buttons",
+        prompt: "Do you promise to never doubt your worth and keep smiling this year?",
+        options: [
+          { text: "I Promise ❤️", correct: true },
+          { text: "Maybe", correct: false, msg: "No 'maybe' allowed! Say I Promise! ❤️" }
+        ]
+      },
+      {
+        title: "Stage 25: The Final Key",
+        type: "input",
+        prompt: "I have no blood link to you, yet I'm always family by heart. What am I to you? (Hintless finale 😌)",
+        answers: ["brother", "your brother", "my brother", "bhai", "dai"]
+      }
+    ];
+
+    const stageLabel = document.getElementById("stageLabel");
+    const progressBar = document.getElementById("progressBar");
+    const stageTitle = document.getElementById("stageTitle");
+    const motivationBox = document.getElementById("motivationBox");
+    const stagePrompt = document.getElementById("stagePrompt");
+    const stageArea = document.getElementById("stageArea");
+    const feedback = document.getElementById("feedback");
+
+    function showError(msg) {
+      feedback.className = "feedback err";
+      feedback.textContent = msg || "Nope! Try again 😈";
+    }
+
+    function showSuccess(msg) {
+      feedback.className = "feedback ok";
+      feedback.textContent = msg || "Nice! Moving on... ✨";
+    }
+
+    function nextStage() {
+      showSuccess();
+      setTimeout(() => {
+        current++;
+        if (current >= stages.length) {
+          showFinalLetter();
+        } else {
+          renderStage();
+        }
+      }, 450);
+    }
+
+    function renderStage() {
+      const s = stages[current];
+      stageLabel.textContent = `Stage ${current + 1} / ${stages.length}`;
+      progressBar.style.width = `${(current / stages.length) * 100}%`;
+      stageTitle.textContent = s.title;
+      stagePrompt.innerHTML = s.prompt;
+      motivationBox.textContent = motivations[Math.floor((current / stages.length) * motivations.length)];
+      stageArea.innerHTML = "";
+      feedback.textContent = "";
+
+      if (s.type === "buttons") {
+        const row = document.createElement("div");
+        row.className = "row";
+        s.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt.text;
+          if (opt.style) btn.setAttribute("style", opt.style);
+          btn.onclick = () => {
+            if (opt.correct) nextStage();
+            else showError(opt.msg);
+          };
+          row.appendChild(btn);
+        });
+        stageArea.appendChild(row);
+      }
+
+      else if (s.type === "input") {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.placeholder = "Type your answer...";
+        inp.autocomplete = "off";
+        const btn = document.createElement("button");
+        btn.textContent = "Submit";
+        const check = () => {
+          const val = inp.value.trim().toLowerCase();
+          if (s.answers.includes(val)) nextStage();
+          else showError("Wrong! No hints here 😂");
+        };
+        btn.onclick = check;
+        inp.onkeydown = (e) => { if (e.key === "Enter") check(); };
+        stageArea.appendChild(inp);
+        stageArea.appendChild(btn);
+        inp.focus();
+      }
+
+      else if (s.type === "inline") {
+        const decoy = document.createElement("button");
+        decoy.textContent = "Fake Next Button";
+        decoy.className = "alt";
+        decoy.onclick = () => showError("Read the sentence above! Not this button.");
+        stageArea.appendChild(decoy);
+        s.setup(nextStage);
+      }
+
+      else if (s.type === "dodge") {
+        let left = s.dodges;
+        const btn = document.createElement("button");
+        btn.textContent = "Catch Me!";
+        btn.style.position = "relative";
+        btn.onclick = () => {
+          if (left > 0) {
+            left--;
+            const x = (Math.random() * 180) - 90;
+            const y = (Math.random() * 60) - 30;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            showError(`Too slow! ${left + 1} more dodges left.`);
+          } else {
+            nextStage();
+          }
+        };
+        stageArea.appendChild(btn);
+      }
+
+      else if (s.type === "timer") {
+        let sec = s.seconds;
+        const info = document.createElement("div");
+        info.style.fontSize = "1.2rem";
+        info.style.fontWeight = "700";
+        info.textContent = `${sec}s...`;
+        const trap = document.createElement("button");
+        trap.textContent = "Skip Wait";
+        trap.className = "alt";
+        const timer = setInterval(() => {
+          sec--;
+          if (sec <= 0) {
+            clearInterval(timer);
+            info.textContent = "Patience unlocked! ✨";
+            nextStage();
+          } else {
+            info.textContent = `${sec}s...`;
+          }
+        }, 1000);
+        trap.onclick = () => {
+          sec = s.seconds;
+          info.textContent = `${sec}s...`;
+          showError("Reset! I said don't click 😂");
+        };
+        stageArea.appendChild(info);
+        stageArea.appendChild(trap);
+      }
+
+      else if (s.type === "tiny") {
+        const big = document.createElement("button");
+        big.textContent = "BROKEN BUTTON";
+        big.className = "alt";
+        big.onclick = () => showError("Yep, still broken.");
+        const tiny = document.createElement("button");
+        tiny.textContent = "exit";
+        tiny.className = "tiny-secret";
+        tiny.onclick = () => nextStage();
+        stageArea.appendChild(big);
+        stageArea.appendChild(tiny);
+      }
+
+      else if (s.type === "clicks") {
+        let count = 0;
+        const btn = document.createElement("button");
+        btn.textContent = `❤️ 0 / ${s.needed}`;
+        btn.style.fontSize = "1.2rem";
+        btn.onclick = () => {
+          count++;
+          btn.textContent = `❤️ ${count} / ${s.needed}`;
+          if (count >= s.needed) nextStage();
+        };
+        stageArea.appendChild(btn);
+      }
+    }
+
+    function launchConfetti() {
+      const icons = ["❤️", "✨", "🎉", "🫂", "💖", "🌟"];
+      for (let i = 0; i < 45; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "confetti";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5500);
+        }, i * 120);
+      }
+    }
+
+    function showFinalLetter() {
+      stageLabel.textContent = "25 / 25 COMPLETE 🎉";
+      document.getElementById("trollTag").textContent = "You Did It! ❤️";
+      progressBar.style.width = "100%";
+      stageTitle.textContent = "Happy New Year, Meri Pyari Sister ❤️✨";
+      motivationBox.textContent = "Promise fulfilled: You beat every single troll stage!";
+      stagePrompt.innerHTML = "";
+      feedback.textContent = "";
+
+      const letter = `Happy New Year to my non-blood sister ❤️✨
+
+As we step into another year, I just want to remind you how special you are to me and how grateful I am to have you in my life. ❤️ We may not be connected by blood, but honestly, that doesn't make our bond any less meaningful—because sometimes life gives us people who become family without sharing the same blood, and you're one of those people for me. 🥹❤️
+
+I wish this new year brings you endless happiness, peace, success, and countless reasons to smile. May every dream you're silently working for come true, and may you never have to question your worth or feel like you're not enough. I hope you get everything your heart has been wishing for and even more than you expect.
+
+No matter how difficult life gets, I hope you always find the strength to overcome every challenge. Never let anyone make you feel small or make you doubt yourself. You deserve genuine happiness, respect, love, and all the beautiful things this world has to offer.
+
+And please never think that you're alone. You have someone who genuinely wishes the best for you and will always be happy to see you succeed. I may not be your brother by blood, but I'll always consider you my sister by heart. ❤️
+
+Thank you for being a part of my life and making this bond special. I hope we continue making beautiful memories together and that our bond only gets stronger with every passing year.
+
+Stay happy, stay blessed, keep smiling, and never change the beautiful person you are.
+
+Once again, Happy New Year, meri pyari sister! ❤️🫂 May this year be one of the best chapters of your life, and may God protect you from every negativity and bless you with everything you deserve. ❤️✨`;
+
+      const box = document.createElement("div");
+      box.className = "letter-box";
+      box.textContent = letter;
+
+      const replay = document.createElement("button");
+      replay.textContent = "Play Again";
+      replay.className = "alt";
+      replay.style.marginTop = "14px";
+      replay.onclick = () => {
+        current = 0;
+        document.getElementById("trollTag").textContent = "No Hints 😈";
+        renderStage();
+      };
+
+      stageArea.innerHTML = "";
+      stageArea.appendChild(box);
+      stageArea.appendChild(replay);
+      launchConfetti();
+    }
+
+    renderStage();
+  </script>
+</body>
+</html>
